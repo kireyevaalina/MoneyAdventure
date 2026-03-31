@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Money Adventure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Стартовый экран -->
+    <div id="startScreen" class="screen" style="background-image: url('images/start_background.png');">
+        <div class="rules">
+            <h1>💰 Добро пожаловать в Money Adventure! 💰</h1>
+            <h1>💰 Welcome to Money Adventure! 💰</h1>
+            <p>📜 Правила игры / Game Rules:</p>
+            <ul>
+                <li>🎯 Выбирай уровень и проходи задания. / Choose a level and complete the tasks.</li>
+                <li>📚 Учись английскому через финансы. / Learn English through finance.</li>
+                <li>💵 Правильные решения увеличивают твои очки и деньги. / Correct decisions increase your score and money.</li>
+                <li>❌ Неправильные решения дают подсказки и шанс попробовать снова. / Wrong decisions give hints and a chance to try again.</li>
+                <li>🏆 Собирай бонусы и учись управлять деньгами! / Collect bonuses and learn to manage money!</li>
+            </ul>
+        </div>
+        <button onclick="startGame()">▶️ Начать игру / Start Game</button>
+    </div>
+
+    <!-- Экран выбора уровня -->
+    <div id="levelSelectScreen" class="screen hidden">
+        <h2>Выбери уровень / Choose Level</h2>
+        <div id="levelButtons">
+            <button onclick="startScenario(0)">Pocket Money 💵</button>
+            <button onclick="startScenario(1)">Shopping 🛍️</button>
+            <button onclick="startScenario(2)">School Budget 🎒</button>
+            <button onclick="startScenario(3)">Bank & Credit 🏦</button>
+            <button onclick="startScenario(4)">Saving Goals 🎯</button>
+            <button onclick="startScenario(5)">Emergency Fund 🚑</button>
+        </div>
+    </div>
+
+    <!-- Панель игрока -->
+    <div id="playerPanel">
+        💰 Money: <span id="money">0</span><br>
+        ⭐ Score: <span id="score">0</span>
+    </div>
+
+    <!-- Персонаж -->
+    <img id="character" src="images/student.png" alt="Student">
+
+    <!-- Экран вокабуляра -->
+    <div id="vocabScreen" class="screen hidden">
+        <h2>Vocabulary / Слова для уровня</h2>
+        <div id="vocabList" class="vocabBox"></div>
+        <button onclick="startVocabTask()">Начать задания / Start Tasks</button>
+        <button onclick="backToLevels()">🔙 Назад / Back</button>
+    </div>
+
+    <!-- Экран задания -->
+    <div id="taskScreen" class="screen hidden">
+        <div id="taskContainer" class="taskBox">
+            <p id="taskText"></p>
+            <div id="answers"></div>
+        </div>
+        <button onclick="backToLevels()">🔙 Назад / Back</button>
+    </div>
+
+    <!-- Звуки -->
+    <audio id="bgMusic" loop src="sounds/bg_music.mp3"></audio>
+    <audio id="clickSound" src="sounds/click.mp3"></audio>
+    <audio id="correctSound" src="sounds/correct.mp3"></audio>
+    <audio id="wrongSound" src="sounds/wrong.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
